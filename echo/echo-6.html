@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>迴響文章｜澳門滙凝文化協會</title>
+  <title>測試迴響六｜澳門滙凝文化協會</title>
   <style>
 /* 澳門滙凝文化協會網站第四稿設計草稿 — 內部用，非正式上線 */
 :root {
@@ -1119,6 +1119,54 @@ a.activity-link:hover .fields dd { color: var(--blue); }
 @media (max-width: 860px) {
   a.activity-link { grid-template-columns: 1fr; }
 }
+
+/* 第九稿：首頁橫額改為一張圖，圖由第八稿首頁橫額渲染而成。 */
+.hero-banner { display: block; width: 100%; height: auto; }
+
+/* 第九稿：首頁新增輪播部分，「焦點消息」為其小標題；分類框可點入分類模擬頁。 */
+/* 第十稿：「焦點消息」字級與「更多消息」「滙凝迴響」相同（沿用 h2 字級）；三個分類框同時並排，各自輪播該分類的模擬文章，附進度條、圖片位置預留和則數標示。 */
+a.cat-card { display: block; color: inherit; text-decoration: none; }
+a.cat-card:hover { border-color: var(--cyan); }
+a.cat-card:hover h3 { color: var(--blue); }
+.focus-block { margin: 0 0 36px; }
+.focus-title { margin: 0 0 22px; }
+.focus-grid { margin-bottom: 0; }
+.focus-carousel { display: flex; flex-direction: column; scroll-margin-top: 110px; }
+.focus-carousel h3 { margin-bottom: 12px; }
+.focus-slide { display: none; color: inherit; text-decoration: none; }
+.focus-slide.is-active { display: block; }
+.focus-slide:hover .focus-slide-title { color: var(--blue); }
+.focus-photo { min-height: 120px; margin-bottom: 12px; font-size: 14px; }
+.focus-slide-title { display: block; font-size: 16px; letter-spacing: 0.04em; }
+.focus-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 12px; color: var(--steel); font-size: 13px; }
+.focus-dots { display: inline-flex; gap: 6px; align-items: center; }
+.focus-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: #D5E2DF; display: inline-block; cursor: pointer; position: relative; }
+.focus-dot::after { content: ""; position: absolute; inset: -6px -3px; }
+.focus-dot:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.focus-dot.is-active { background: var(--blue); }
+.focus-progress { margin-top: 8px; height: 4px; background: #E4EEEC; overflow: hidden; }
+.focus-progress-bar { display: block; height: 100%; width: 0%; background: var(--blue); }
+
+/* 第十稿補充：最新消息頁三個分類框列出各自分類的模擬文章標題；滙凝活動頁另加三則模擬活動。 */
+div.cat-card h3 a { color: inherit; text-decoration: none; }
+div.cat-card h3 a:hover { color: var(--blue); }
+.cat-sim-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cat-sim-list a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--cyan); font-size: 15px; }
+.cat-sim-list a:hover { color: var(--blue); }
+.activity-sim-list { margin-top: 28px; }
+
+/* 第九稿：滙凝活動頁年份下拉選單，放在狀態標示旁，預設「所有年份」。 */
+.status-legend-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.status-legend-row ul { flex: 1 1 auto; }
+.year-filter select {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  min-width: 132px;
+}
   </style>
 </head>
 <body>
@@ -1164,7 +1212,7 @@ a.activity-link:hover .fields dd { color: var(--blue); }
       <p class="note">以下為文章內容的版面位置預留，不填入活動名稱、日期或照片。</p>
       <article class="echo-detail">
         <p class="echo-date">日期位置預留</p>
-        <h2 class="echo-title">標題位置預留</h2>
+        <h2 class="echo-title">測試迴響六</h2>
         <div class="photo-slot echo-photo">照片位置預留</div>
         <p>正文位置預留</p>
       </article>
