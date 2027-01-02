@@ -1136,8 +1136,9 @@ a.cat-card:hover h3 { color: var(--blue); }
 .focus-dot::after { content: ""; position: absolute; inset: -6px -3px; }
 .focus-dot:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .focus-dot.is-active { background: var(--blue); }
-.focus-progress { margin-top: 8px; height: 4px; background: #E4EEEC; overflow: hidden; }
-.focus-progress-bar { display: block; height: 100%; width: 0%; background: var(--blue); }
+.focus-controls { display: inline-flex; align-items: center; gap: 10px; }
+.focus-progress { margin: 0; width: 8px; flex: 0 0 8px; height: 4px; background: #EEF4F3; overflow: hidden; }
+.focus-progress-bar { display: block; height: 100%; width: 0%; background: #7FA3C4; }
 
 /* 第十稿補充：最新消息頁三個分類框列出各自分類的模擬文章標題；滙凝活動頁另加三則模擬活動。 */
 div.cat-card h3 a { color: inherit; text-decoration: none; }
