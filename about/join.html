@@ -1167,7 +1167,19 @@ div.cat-card h3 a:hover { color: var(--blue); }
   padding: 4px 10px;
   min-width: 132px;
 }
-  </style>
+  
+/* 第十七稿：草擬文案旁的小字標記 */
+.copy-draft-mark {
+  display: inline;
+  margin-left: 0.4em;
+  color: #B83C2C;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+</style>
 </head>
 <body>
   <div class="draft-bar">內部設計草稿｜尚未公開</div>
@@ -1188,7 +1200,7 @@ div.cat-card h3 a:hover { color: var(--blue); }
           </ul>
         </li>
         <li class="has-drop">
-          <button type="button" class="nav-top" aria-expanded="false" aria-controls="drop-act">滙凝活動</button>
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="drop-act">滙凝動態</button>
           <ul class="drop-panel" id="drop-act">
             <li><a href="../activities/news.html">最新消息</a></li>
             <li><a href="../activities/activities.html">滙凝活動</a></li>
@@ -1210,7 +1222,7 @@ div.cat-card h3 a:hover { color: var(--blue); }
     <div class="wrap ruled-page join-page">
       <section class="block join-welcome">
         <div class="prose">
-          <p>歡迎加入澳門滙凝文化協會。本會滙聚文化領域專才，營造交流平台，促進資訊分享與合作機遇，共同推動澳門文化事業發展。</p>
+          <p>歡迎加入澳門滙凝文化協會。本會希望滙聚多方文化領域專才，提供交流及資訊分享平台，並為有志於發展文化創意的人士營造合作機遇。<span class="copy-draft-mark">文案草擬</span></p>
           <p class="copy-pending"><span class="pending-tag">文案可再改</span></p>
         </div>
       </section>
@@ -1219,6 +1231,14 @@ div.cat-card h3 a:hover { color: var(--blue); }
         <h2>入會表格</h2>
         <div class="prose">
           <p class="slot-pending"><span class="pending-tag">待補</span>連結位置預留</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="prose">
+          <p>一、會員有選舉權、被選舉權和表決權，有權參加本會舉辦的一切活動及享有本會提供的福利。</p>
+          <p>二、會員有遵守本會章程和決議，繳交會費以及維護本會聲譽之義務。</p>
+          <p>三、在不違反法律及本章程的前提下，會員的權利及義務由內部規章規範。</p>
         </div>
       </section>
     </div>

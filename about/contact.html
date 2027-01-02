@@ -402,6 +402,18 @@ h3 {
 .contact-card a { color: var(--ink); text-decoration: none; }
 .contact-card a:hover { color: var(--blue); }
 
+.contact-grid-three {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 22px;
+}
+.contact-grid-three .addr { white-space: normal; }
+.contact-card .contact-use {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--steel);
+}
+.contact-join { margin: 28px 0 0; }
+
 .site-footer {
   background: #243436;
   color: #E7F1EF;
@@ -1167,7 +1179,19 @@ div.cat-card h3 a:hover { color: var(--blue); }
   padding: 4px 10px;
   min-width: 132px;
 }
-  </style>
+  
+/* 第十七稿：草擬文案旁的小字標記 */
+.copy-draft-mark {
+  display: inline;
+  margin-left: 0.4em;
+  color: #B83C2C;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+</style>
 </head>
 <body>
   <div class="draft-bar">內部設計草稿｜尚未公開</div>
@@ -1188,7 +1212,7 @@ div.cat-card h3 a:hover { color: var(--blue); }
           </ul>
         </li>
         <li class="has-drop">
-          <button type="button" class="nav-top" aria-expanded="false" aria-controls="drop-act">滙凝活動</button>
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="drop-act">滙凝動態</button>
           <ul class="drop-panel" id="drop-act">
             <li><a href="../activities/news.html">最新消息</a></li>
             <li><a href="../activities/activities.html">滙凝活動</a></li>
@@ -1209,27 +1233,26 @@ div.cat-card h3 a:hover { color: var(--blue); }
   <main class="section">
     <div class="wrap ruled-page">
       <p class="copy-pending contact-lead"><span class="pending-tag">文案待改</span>位置預留</p>
-      <p class="contact-coop">歡迎有意合作嘅各界人士透過以下方式同本會聯絡。<span class="pending-tag">文案可再改</span></p>
-      <section class="block label-row">
-        <h2>地址</h2>
-        <div class="prose">
+      <p class="contact-coop">歡迎各界及文化專才，透過以下方式與本會聯絡。<span class="copy-draft-mark">文案草擬</span><span class="pending-tag">文案可再改</span></p>
+      <p class="contact-coop">本會歡迎文化專才、合作單位和有意參加活動的人士與本會聯絡。</p>
+      <div class="contact-grid contact-grid-three">
+        <section class="contact-card">
+          <h2>地址</h2>
           <p class="addr">澳門沙梨頭海邊街26-A號鴻圖大廈地下</p>
-        </div>
-      </section>
-
-      <section class="block label-row">
-        <h2>電話</h2>
-        <div class="prose">
+          <p class="contact-use">到訪本會可按此地址。</p>
+        </section>
+        <section class="contact-card">
+          <h2>查詢電話</h2>
           <p>(853) 6888 9004</p>
-        </div>
-      </section>
-
-      <section class="block label-row">
-        <h2>電郵</h2>
-        <div class="prose">
+          <p class="contact-use">查詢可致電此號碼。</p>
+        </section>
+        <section class="contact-card">
+          <h2>查詢電郵</h2>
           <p><a href="mailto:cohesion.mo@gmail.com">cohesion.mo@gmail.com</a></p>
-        </div>
-      </section>
+          <p class="contact-use">查詢可電郵至此地址。</p>
+        </section>
+      </div>
+      <p class="contact-join"><a class="btn" href="join.html">加入滙凝</a></p>
 
     </div>
   </main>
