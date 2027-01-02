@@ -1167,7 +1167,19 @@ div.cat-card h3 a:hover { color: var(--blue); }
   padding: 4px 10px;
   min-width: 132px;
 }
-  </style>
+  
+/* 第十七稿：草擬文案旁的小字標記 */
+.copy-draft-mark {
+  display: inline;
+  margin-left: 0.4em;
+  color: #B83C2C;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+</style>
 </head>
 <body>
   <div class="draft-bar">內部設計草稿｜尚未公開</div>
@@ -1188,7 +1200,7 @@ div.cat-card h3 a:hover { color: var(--blue); }
           </ul>
         </li>
         <li class="has-drop">
-          <button type="button" class="nav-top is-section" aria-expanded="false" aria-controls="drop-act">滙凝活動</button>
+          <button type="button" class="nav-top is-section" aria-expanded="false" aria-controls="drop-act">滙凝動態</button>
           <ul class="drop-panel" id="drop-act">
             <li><a href="news.html" aria-current="page">最新消息</a></li>
             <li><a href="activities.html">滙凝活動</a></li>
@@ -1210,8 +1222,16 @@ div.cat-card h3 a:hover { color: var(--blue); }
     <div class="wrap">
       <p class="note">此頁為「活動花絮」分類的模擬頁，只留位置預留。</p>
       <article class="news-detail">
-        <h2 class="echo-title">活動花絮</h2>
-        <p>位置預留</p>
+        <p class="echo-date"><time datetime="2026-06-21">2026年6月21日</time></p>
+        <h2 class="echo-title"><a href="focus-events-1.html">桌遊創意工作坊裡的試玩片段（模擬）</a><span class="copy-draft-mark">文案草擬</span></h2>
+        <p class="news-category">分類：活動花絮</p>
+        <p>工作坊後半段，各組把討論好的遊戲概念拿出來試玩。有一組原本的回合太長，試玩後把行動次數減少；另一組則補上角色說明，方便第一次接觸的人理解。參加者在旁觀看，也提出牌卡數量和計分方式的意見。結束前，各組用幾句話說明自己改了甚麼。<span class="copy-draft-mark">文案草擬</span></p>
+      </article>
+      <article class="news-detail">
+        <p class="echo-date"><time datetime="2026-09-20">2026年9月20日</time></p>
+        <h2 class="echo-title"><a href="focus-events-2.html">社區影像分享會的照片故事（模擬）</a><span class="copy-draft-mark">文案草擬</span></h2>
+        <p class="news-category">分類：活動花絮</p>
+        <p>分享會上，參加者把照片投在屏幕上。有人拍下清晨仍未開檔的街市入口，有人拍下舊店舖的招牌，也有人拍下一條熟悉的斜路。說明時，他們談到拍攝的時間、當時街上的人和自己想留下的細節。聽的人問起照片中的地方現在有沒有改變，分享的人再補充後來回去看過的情況。<span class="copy-draft-mark">文案草擬</span></p>
       </article>
       <p class="detail-back"><a href="news.html">返回最新消息</a></p>
     </div>

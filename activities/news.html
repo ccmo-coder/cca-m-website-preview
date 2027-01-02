@@ -1144,8 +1144,29 @@ a.cat-card:hover h3 { color: var(--blue); }
 .focus-dot::after { content: ""; position: absolute; inset: -6px -3px; }
 .focus-dot:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .focus-dot.is-active { background: var(--blue); }
-.focus-progress { margin-top: 8px; height: 4px; background: #E4EEEC; overflow: hidden; }
-.focus-progress-bar { display: block; height: 100%; width: 0%; background: var(--blue); }
+/* 第十二稿：輪播進度條改短，與可選小圓點放在同一行，顏色改淺，仍看得出進度。 */
+.focus-controls { display: inline-flex; align-items: center; gap: 10px; }
+.focus-progress { margin: 0; width: 8px; flex: 0 0 8px; height: 4px; background: #EEF4F3; overflow: hidden; }
+.focus-progress-bar { display: block; height: 100%; width: 0%; background: #7FA3C4; }
+/* 第十六稿：最新消息頁輪播框設計跟首頁：進度條在圖片下方，與圖片同寬；換則時滑動。 */
+/* 第十四稿：首頁三個輪播框的進度條移到圖片下方，寬度與圖片底邊相同。小圓點和則數留在原位。 */
+.focus-carousel .focus-slides { position: relative; overflow: hidden; }
+.focus-carousel .focus-slide { width: 100%; }
+.focus-carousel .focus-slide.is-leaving {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+.focus-under-progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin: 0 0 12px;
+  background: #EEF4F3;
+  overflow: hidden;
+}
 
 /* 第十稿補充：最新消息頁三個分類框列出各自分類的模擬文章標題；滙凝活動頁另加三則模擬活動。 */
 div.cat-card h3 a { color: inherit; text-decoration: none; }
@@ -1167,7 +1188,121 @@ div.cat-card h3 a:hover { color: var(--blue); }
   padding: 4px 10px;
   min-width: 132px;
 }
-  </style>
+  
+/* 第十二稿：右下角小浮動箭嘴，回到頁首。只加在首頁、最新消息、滙凝活動、滙凝迴響。 */
+.back-top {
+  position: fixed;
+  cursor: pointer;
+  padding: 0;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #C5D5E2;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--blue);
+  text-decoration: none;
+  box-shadow: 0 1px 4px rgba(44, 60, 70, 0.12);
+}
+.back-top:hover { border-color: var(--blue); }
+.back-top:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.back-top svg { display: block; width: 16px; height: 16px; }
+
+/* 第十五稿：列表分頁。上一頁、頁碼、下一頁置中；只有一頁時不顯示。 */
+.list-pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 0;
+}
+.list-pager[hidden] { display: none; }
+.list-pager button {
+  font: inherit;
+  font-size: 15px;
+  color: var(--blue);
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 4px 12px;
+  cursor: pointer;
+  min-width: 40px;
+}
+.list-pager button[aria-current="page"] {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+.list-pager button:disabled {
+  color: var(--gray);
+  cursor: default;
+  background: #fff;
+}
+.list-pager-pages { display: inline-flex; gap: 8px; }
+
+/* 第十五稿：最新消息列表的年份篩選，樣式沿用其他頁的年份下拉。 */
+.news-filters {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 16px;
+}
+
+/* 第十五稿：分頁隱藏非本頁項目。卡片本身是 display:grid，會蓋過 hidden，所以這裡強制隱藏。 */
+.activity[hidden], .echo-article[hidden], .pending-item[hidden], .activity-list[hidden] { display: none !important; }
+
+/* 第十七稿：草擬文案旁的小字標記 */
+.copy-draft-mark {
+  display: inline;
+  margin-left: 0.4em;
+  color: #B83C2C;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+/* 第十九稿：最新消息分類標示與分類篩選 */
+.news-filters {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.news-category-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.news-category-filter button {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.news-category-filter button.is-active {
+  background: var(--mint);
+  border-color: var(--cyan);
+  color: var(--blue);
+}
+.cat-card#focus-association { background-color: #EDF2F5; }
+.cat-card#focus-media { background-color: #E8F4F6; }
+.cat-card#focus-events { background-color: #FCF0E7; }
+#focus-association .photo-slot, #focus-media .photo-slot, #focus-events .photo-slot { border: none; }
+.news-category-filter select {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  min-width: 132px;
+}
+</style>
 </head>
 <body>
   <div class="draft-bar">內部設計草稿｜尚未公開</div>
@@ -1188,7 +1323,7 @@ div.cat-card h3 a:hover { color: var(--blue); }
           </ul>
         </li>
         <li class="has-drop">
-          <button type="button" class="nav-top is-section" aria-expanded="false" aria-controls="drop-act">滙凝活動</button>
+          <button type="button" class="nav-top is-section" aria-expanded="false" aria-controls="drop-act">滙凝動態</button>
           <ul class="drop-panel" id="drop-act">
             <li><a href="news.html" aria-current="page">最新消息</a></li>
             <li><a href="activities.html">滙凝活動</a></li>
@@ -1208,61 +1343,134 @@ div.cat-card h3 a:hover { color: var(--blue); }
 
   <main class="section">
     <div class="wrap">
-      <div class="cat-grid">
-        <div class="cat-card">
-          <h3><a href="../index.html#focus-association">協會動態</a></h3>
-          <ul class="cat-sim-list">
-            <li><a href="focus-association-1.html">協會動態測試一</a></li>
-            <li><a href="focus-association-2.html">協會動態測試二</a></li>
-          </ul>
-        </div>
-        <div class="cat-card">
-          <h3><a href="../index.html#focus-media">媒體報導</a></h3>
-          <ul class="cat-sim-list">
-            <li><a href="focus-media-1.html">媒體報導測試一</a></li>
-            <li><a href="focus-media-2.html">媒體報導測試二</a></li>
-          </ul>
-        </div>
-        <div class="cat-card">
-          <h3><a href="../index.html#focus-events">活動花絮</a></h3>
-          <ul class="cat-sim-list">
-            <li><a href="focus-events-1.html">活動花絮測試一</a></li>
-            <li><a href="focus-events-2.html">活動花絮測試二</a></li>
-          </ul>
+      <div class="focus-block" id="focus-news">
+        <h2 class="focus-title">滙凝焦點</h2>
+        <div class="cat-grid focus-grid">
+          <div class="cat-card focus-carousel" id="focus-association" data-focus-carousel>
+            <h3>協會動態</h3>
+            <div class="focus-slides">
+              <a class="focus-slide is-active" href="focus-association-1.html">
+                <span class="photo-slot focus-photo"><img src="../assets/sim-focus-association-1.png" alt="模擬照片" style="width:100%;height:120px;object-fit:cover;display:block;"></span>
+                <span class="focus-under-progress" aria-hidden="true"><span class="focus-progress-bar" data-focus-progress></span></span>
+                <span class="focus-slide-title">協會簡介頁完成宗旨說明整理（模擬）<span class="copy-draft-mark">文案草擬</span></span>
+              </a>
+              <a class="focus-slide" href="focus-association-2.html" aria-hidden="true">
+                <span class="photo-slot focus-photo"><img src="../assets/sim-focus-association-2.png" alt="模擬照片" style="width:100%;height:120px;object-fit:cover;display:block;"></span>
+                <span class="focus-under-progress" aria-hidden="true"><span class="focus-progress-bar" data-focus-progress></span></span>
+                <span class="focus-slide-title">本會與友好文化單位交換活動資料（模擬）<span class="copy-draft-mark">文案草擬</span></span>
+              </a>
+            </div>
+            <div class="focus-meta">
+              <span class="focus-count" data-focus-count>1 / 2</span>
+              <div class="focus-controls"><span class="focus-dots" data-focus-dots><button type="button" class="focus-dot is-active" aria-label="協會動態：顯示第 1 則" aria-current="true"></button><button type="button" class="focus-dot" aria-label="協會動態：顯示第 2 則"></button></span></div>
+            </div>
+          </div>
+          <div class="cat-card focus-carousel" id="focus-media" data-focus-carousel>
+            <h3>滙凝迴響</h3>
+            <div class="focus-slides">
+              <a class="focus-slide is-active" href="focus-media-1.html">
+                <span class="photo-slot focus-photo"><img src="../assets/sim-focus-media-1.png" alt="模擬照片" style="width:100%;height:120px;object-fit:cover;display:block;"></span>
+                <span class="focus-under-progress" aria-hidden="true"><span class="focus-progress-bar" data-focus-progress></span></span>
+                <span class="focus-slide-title">福隆新街騎樓下的午後（模擬）<span class="copy-draft-mark">文案草擬</span></span>
+              </a>
+              <a class="focus-slide" href="focus-media-2.html" aria-hidden="true">
+                <span class="photo-slot focus-photo"><img src="../assets/sim-focus-media-2.png" alt="模擬照片" style="width:100%;height:120px;object-fit:cover;display:block;"></span>
+                <span class="focus-under-progress" aria-hidden="true"><span class="focus-progress-bar" data-focus-progress></span></span>
+                <span class="focus-slide-title">路環村裡的午後觀察（模擬）<span class="copy-draft-mark">文案草擬</span></span>
+              </a>
+            </div>
+            <div class="focus-meta">
+              <span class="focus-count" data-focus-count>1 / 2</span>
+              <div class="focus-controls"><span class="focus-dots" data-focus-dots><button type="button" class="focus-dot is-active" aria-label="滙凝迴響：顯示第 1 則" aria-current="true"></button><button type="button" class="focus-dot" aria-label="滙凝迴響：顯示第 2 則"></button></span></div>
+            </div>
+          </div>
+          <div class="cat-card focus-carousel" id="focus-events" data-focus-carousel>
+            <h3>活動花絮</h3>
+            <div class="focus-slides">
+              <a class="focus-slide is-active" href="focus-events-1.html">
+                <span class="photo-slot focus-photo"><img src="../assets/sim-focus-events-1.png" alt="模擬照片" style="width:100%;height:120px;object-fit:cover;display:block;"></span>
+                <span class="focus-under-progress" aria-hidden="true"><span class="focus-progress-bar" data-focus-progress></span></span>
+                <span class="focus-slide-title">桌遊創意工作坊裡的試玩片段（模擬）<span class="copy-draft-mark">文案草擬</span></span>
+              </a>
+              <a class="focus-slide" href="focus-events-2.html" aria-hidden="true">
+                <span class="photo-slot focus-photo"><img src="../assets/sim-focus-events-2.png" alt="模擬照片" style="width:100%;height:120px;object-fit:cover;display:block;"></span>
+                <span class="focus-under-progress" aria-hidden="true"><span class="focus-progress-bar" data-focus-progress></span></span>
+                <span class="focus-slide-title">社區影像分享會的照片故事（模擬）<span class="copy-draft-mark">文案草擬</span></span>
+              </a>
+            </div>
+            <div class="focus-meta">
+              <span class="focus-count" data-focus-count>1 / 2</span>
+              <div class="focus-controls"><span class="focus-dots" data-focus-dots><button type="button" class="focus-dot is-active" aria-label="活動花絮：顯示第 1 則" aria-current="true"></button><button type="button" class="focus-dot" aria-label="活動花絮：顯示第 2 則"></button></span></div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="pending-head">
-        <h2>更多信息</h2>
+      <div class="news-filters">
+        <div class="news-category-filter">
+          <select id="news-category" aria-label="分類">
+            <option value="" selected>全部分類</option>
+            <option value="活動相關">活動相關</option>
+            <option value="回顧花絮">回顧花絮</option>
+            <option value="滙凝消息">滙凝消息</option>
+            <option value="公告">公告</option>
+          </select>
+        </div>
+        <div class="year-filter">
+          <select id="news-year" aria-label="年份">
+            <option value="" selected>所有年份</option>
+            <option value="2026">2026</option>
+          </select>
+        </div>
       </div>
       <p class="note">以下候選尚未確認可公開，只作版面位置預留，不是已發布內容。</p>
       <ul class="pending-list">
-        <li class="pending-item">
-          <time datetime="2026-11-07">2026-11-07</time>
-          <span class="title"><a href="news-1.html">上海遊戲文化探索活動（協辦）</a></span>
-          <span class="badge">分類待定</span>
+        <li class="pending-item" data-category="公告">
+          <time datetime="2026-03-12">2026年3月12日</time>
+          <span class="title"><a href="news-1.html">協會簡介頁文案整理完成（模擬）</a><span class="copy-draft-mark">文案草擬</span></span>
+                  <span class="badge news-cat">公告</span>
         </li>
-        <li class="pending-item">
-          <time datetime="2026-11-29">2026-11-29</time>
-          <span class="title"><a href="news-2.html">滙凝塔石藝墟交流考察活動</a></span>
-          <span class="badge">分類待定</span>
+        <li class="pending-item" data-category="活動相關">
+          <time datetime="2026-04-08">2026年4月8日</time>
+          <span class="title"><a href="news-2.html">春季文化交流工作坊開放報名（模擬）</a><span class="copy-draft-mark">文案草擬</span></span>
+                  <span class="badge news-cat">活動相關</span>
         </li>
-        <li class="pending-item">
-          <time datetime="2026-12-24">2026-12-24</time>
-          <span class="title"><a href="news-3.html">貫徹中央指示精神　發揮青年與文化優勢共建國際灣區（傳媒報道）</a></span>
-          <span class="badge">媒體報導</span>
+        <li class="pending-item" data-category="滙凝消息">
+          <time datetime="2026-05-16">2026年5月16日</time>
+          <span class="title"><a href="news-3.html">與友好文化單位會面交流（模擬）</a><span class="copy-draft-mark">文案草擬</span></span>
+                  <span class="badge news-cat">滙凝消息</span>
         </li>
-        <li class="pending-item">
-          <time datetime="2026-12-26">2026-12-26</time>
-          <span class="title"><a href="news-4.html">中國及澳門傳統民間遊戲專題展覽（支持）</a></span>
-          <span class="badge">分類待定</span>
+        <li class="pending-item" data-category="回顧花絮">
+          <time datetime="2026-06-21">2026年6月21日</time>
+          <span class="title"><a href="news-4.html">桌遊創意工作坊活動花絮（模擬）</a><span class="copy-draft-mark">文案草擬</span></span>
+                  <span class="badge news-cat">回顧花絮</span>
         </li>
-        <li class="pending-item">
-          <time datetime="2026-12-28">2026-12-28</time>
-          <span class="title"><a href="news-5.html">2026 遊戲世界中的非遺元素探討講座（協辦）</a></span>
-          <span class="badge">分類待定</span>
+        <li class="pending-item" data-category="滙凝消息">
+          <time datetime="2026-07-18">2026年7月18日</time>
+          <span class="title"><a href="news-5.html">文化熱心人士交流小聚（模擬）</a><span class="copy-draft-mark">文案草擬</span></span>
+                  <span class="badge news-cat">滙凝消息</span>
+        </li>
+        <li class="pending-item" data-category="公告">
+          <time datetime="2026-08-09">2026年8月9日</time>
+          <span class="title"><a href="news-6.html">本會通訊試刊內容預告（模擬）</a><span class="copy-draft-mark">文案草擬</span></span>
+                  <span class="badge news-cat">公告</span>
+        </li>
+        <li class="pending-item" data-category="活動相關">
+          <time datetime="2026-09-20">2026年9月20日</time>
+          <span class="title"><a href="news-7.html">攝影與社區記憶分享會（模擬）</a><span class="copy-draft-mark">文案草擬</span></span>
+                  <span class="badge news-cat">活動相關</span>
+        </li>
+        <li class="pending-item" data-category="滙凝消息">
+          <time datetime="2026-11-29">2026年11月29日</time>
+          <span class="title"><a href="news-8.html">塔石一帶文創交流考察紀要（模擬）</a><span class="copy-draft-mark">文案草擬</span></span>
+                  <span class="badge news-cat">滙凝消息</span>
         </li>
       </ul>
+      <nav class="list-pager" data-list-pager aria-label="分頁" hidden>
+        <button type="button" data-page-prev>上一頁</button>
+        <span class="list-pager-pages" data-page-numbers></span>
+        <button type="button" data-page-next>下一頁</button>
+      </nav>
     </div>
   </main>
   <footer class="site-footer">
@@ -1324,6 +1532,189 @@ div.cat-card h3 a:hover { color: var(--blue); }
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeAll(null);
   });
+})();
+</script>
+<script>
+(function () {
+  var INTERVAL = 4000;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("[data-focus-carousel]"));
+  boxes.forEach(function (box) {
+    var slides = Array.prototype.slice.call(box.querySelectorAll(".focus-slide"));
+    var viewport = box.querySelector(".focus-slides");
+    var count = box.querySelector("[data-focus-count]");
+    var animating = false;
+    var dotsBox = box.querySelector("[data-focus-dots]");
+    var heading = box.querySelector("h3");
+    var category = heading ? heading.textContent.trim() : "";
+    var dots = [];
+    if (dotsBox) {
+      dotsBox.innerHTML = "";
+      slides.forEach(function (slide, i) {
+        var d = document.createElement("button");
+        d.type = "button";
+        d.className = "focus-dot";
+        d.setAttribute("aria-label", (category ? category + "：" : "") + "顯示第 " + (i + 1) + " 則");
+        d.addEventListener("click", function () { show(i); });
+        dotsBox.appendChild(d);
+        dots.push(d);
+      });
+    }
+    var current = 0;
+    var timer = null;
+    function paint() {
+      if (count) count.textContent = (current + 1) + " / " + slides.length;
+      dots.forEach(function (d, i) {
+        d.classList.toggle("is-active", i === current);
+        if (i === current) d.setAttribute("aria-current", "true");
+        else d.removeAttribute("aria-current");
+      });
+    }
+    function activeBar() {
+      return slides[current] ? slides[current].querySelector("[data-focus-progress]") : null;
+    }
+    function restartBar() {
+      var bar = activeBar();
+      if (!bar) return;
+      bar.style.transition = "none";
+      bar.style.width = "0%";
+      void bar.offsetWidth;
+      bar.style.transition = "width " + INTERVAL + "ms linear";
+      bar.style.width = "100%";
+    }
+    function schedule() {
+      if (timer !== null) window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        show((current + 1) % slides.length);
+      }, INTERVAL);
+    }
+    function show(index) {
+      if (index < 0 || index >= slides.length || index === current || animating) return;
+      var from = current;
+      var outgoing = slides[from];
+      var incoming = slides[index];
+      // 向前（下一則，包括由最後一則回到第一則）向左滑；點較前的小圓點則向右滑。
+      var forward = index > from || (from === slides.length - 1 && index === 0);
+      var dir = forward ? 1 : -1;
+      current = index;
+      paint();
+      if (slides.length < 2) return;
+      animating = true;
+      outgoing.classList.add("is-leaving");
+      outgoing.classList.remove("is-active");
+      incoming.classList.add("is-active");
+      incoming.removeAttribute("aria-hidden");
+      outgoing.style.transition = "none";
+      incoming.style.transition = "none";
+      outgoing.style.transform = "translateX(0)";
+      incoming.style.transform = "translateX(" + (dir * 100) + "%)";
+      void incoming.offsetWidth;
+      outgoing.style.transition = "transform 450ms ease";
+      incoming.style.transition = "transform 450ms ease";
+      outgoing.style.transform = "translateX(" + (-dir * 100) + "%)";
+      incoming.style.transform = "translateX(0)";
+      window.setTimeout(function () {
+        outgoing.classList.remove("is-leaving");
+        outgoing.setAttribute("aria-hidden", "true");
+        outgoing.style.transition = "";
+        outgoing.style.transform = "";
+        incoming.style.transition = "";
+        incoming.style.transform = "";
+        animating = false;
+      }, 470);
+      restartBar();
+      schedule();
+    }
+    paint();
+    if (slides.length < 2) { var only = activeBar(); if (only) only.style.width = "100%"; return; }
+    restartBar();
+    schedule();
+  });
+})();
+</script>
+  <button type="button" class="back-top" aria-label="回到頁首"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 10.2 L8 5.6 L12.5 10.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+(function () {
+  var btn = document.querySelector(".back-top");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var list = document.querySelector(".pending-list");
+  var pager = document.querySelector("[data-list-pager]");
+  var year = document.getElementById("news-year");
+  if (!list || !pager) return;
+  var items = Array.prototype.slice.call(list.querySelectorAll(".pending-item"));
+  var perPage = 5;
+  var page = 1;
+  function itemYear(item) {
+    var time = item.querySelector("time");
+    var raw = time ? (time.getAttribute("datetime") || time.textContent || "") : "";
+    var m = String(raw).match(/(\d{4})/);
+    return m ? m[1] : "";
+  }
+  var catSelect = document.getElementById("news-category");
+  var activeCat = catSelect ? catSelect.value : "";
+  function matched() {
+    var y = year ? year.value : "";
+    return items.filter(function (item) {
+      if (activeCat && (item.getAttribute("data-category") || "") !== activeCat) return false;
+      if (y && itemYear(item) !== y) return false;
+      return true;
+    });
+  }
+  function renderPager(totalPages) {
+    var nums = pager.querySelector("[data-page-numbers]");
+    var prev = pager.querySelector("[data-page-prev]");
+    var next = pager.querySelector("[data-page-next]");
+    nums.innerHTML = "";
+    if (totalPages <= 1) {
+      pager.hidden = true;
+      return;
+    }
+    pager.hidden = false;
+    for (var i = 1; i <= totalPages; i++) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = String(i);
+      b.setAttribute("aria-label", "第 " + i + " 頁");
+      if (i === page) b.setAttribute("aria-current", "page");
+      (function (n) {
+        b.addEventListener("click", function () { page = n; render(); });
+      })(i);
+      nums.appendChild(b);
+    }
+    prev.disabled = page <= 1;
+    next.disabled = page >= totalPages;
+  }
+  function render() {
+    var shown = matched();
+    var totalPages = Math.ceil(shown.length / perPage) || 0;
+    if (page > totalPages) page = Math.max(1, totalPages);
+    if (page < 1) page = 1;
+    var start = (page - 1) * perPage;
+    var end = start + perPage;
+    items.forEach(function (item) { item.hidden = true; });
+    shown.forEach(function (item, idx) { item.hidden = !(idx >= start && idx < end); });
+    renderPager(totalPages);
+  }
+  pager.querySelector("[data-page-prev]").addEventListener("click", function () {
+    if (page > 1) { page -= 1; render(); }
+  });
+  pager.querySelector("[data-page-next]").addEventListener("click", function () {
+    page += 1; render();
+  });
+  if (year) year.addEventListener("change", function () { page = 1; render(); });
+  if (catSelect) catSelect.addEventListener("change", function () {
+    activeCat = catSelect.value || "";
+    page = 1;
+    render();
+  });
+  render();
 })();
 </script>
 </body>

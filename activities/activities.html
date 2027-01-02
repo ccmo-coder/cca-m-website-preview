@@ -1167,7 +1167,108 @@ div.cat-card h3 a:hover { color: var(--blue); }
   padding: 4px 10px;
   min-width: 132px;
 }
-  </style>
+  
+/* 第十二稿：滙凝活動「顯示更多」把第四至第六則和模擬活動一、二、三一起展開或收起；按鈕放在清單之後。 */
+.more-details > .activity-sim-list { margin-top: 28px; }
+.more-details[open] > summary { margin-top: 22px; margin-bottom: 0; }
+
+/* 第十二稿：右下角小浮動箭嘴，回到頁首。只加在首頁、最新消息、滙凝活動、滙凝迴響。 */
+.back-top {
+  position: fixed;
+  cursor: pointer;
+  padding: 0;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #C5D5E2;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--blue);
+  text-decoration: none;
+  box-shadow: 0 1px 4px rgba(44, 60, 70, 0.12);
+}
+.back-top:hover { border-color: var(--blue); }
+.back-top:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.back-top svg { display: block; width: 16px; height: 16px; }
+
+/* 第十二稿：顯示更多／顯示更少放在可收起清單之後。 */
+.more-details > summary.btn { display: none; }
+.activity-more-toggle { margin: 28px 0 0; text-align: center; }
+.activity-more-toggle .more-close { display: none; }
+.more-details[open] ~ .activity-more-toggle .more-open { display: none; }
+.more-details[open] ~ .activity-more-toggle .more-close { display: inline; }
+
+/* 第十五稿：列表分頁。上一頁、頁碼、下一頁置中；只有一頁時不顯示。 */
+.list-pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 0;
+}
+.list-pager[hidden] { display: none; }
+.list-pager button {
+  font: inherit;
+  font-size: 15px;
+  color: var(--blue);
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 4px 12px;
+  cursor: pointer;
+  min-width: 40px;
+}
+.list-pager button[aria-current="page"] {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+.list-pager button:disabled {
+  color: var(--gray);
+  cursor: default;
+  background: #fff;
+}
+.list-pager-pages { display: inline-flex; gap: 8px; }
+
+/* 第十五稿：分頁隱藏非本頁項目。卡片本身是 display:grid，會蓋過 hidden，所以這裡強制隱藏。 */
+.activity[hidden], .echo-article[hidden], .pending-item[hidden], .activity-list[hidden] { display: none !important; }
+
+/* 第十七稿：草擬文案旁的小字標記 */
+.copy-draft-mark {
+  display: inline;
+  margin-left: 0.4em;
+  color: #B83C2C;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+/* 第十九稿：活動狀態可點選篩選 */
+.status-legend button.status-tag {
+  font-family: inherit;
+  cursor: pointer;
+}
+.status-legend button.status-tag.is-active {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.status-filter select {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  min-width: 132px;
+}
+</style>
 </head>
 <body>
   <div class="draft-bar">內部設計草稿｜尚未公開</div>
@@ -1188,7 +1289,7 @@ div.cat-card h3 a:hover { color: var(--blue); }
           </ul>
         </li>
         <li class="has-drop">
-          <button type="button" class="nav-top is-section" aria-expanded="false" aria-controls="drop-act">滙凝活動</button>
+          <button type="button" class="nav-top is-section" aria-expanded="false" aria-controls="drop-act">滙凝動態</button>
           <ul class="drop-panel" id="drop-act">
             <li><a href="news.html">最新消息</a></li>
             <li><a href="activities.html" aria-current="page">滙凝活動</a></li>
@@ -1203,22 +1304,25 @@ div.cat-card h3 a:hover { color: var(--blue); }
     <div class="wrap">
       <hr class="rule">
       <h1>滙凝活動</h1>
-      <p>活動紀錄</p>
+      <p>活動一覽</p>
     </div>
   </section>
 
   <main class="section">
     <div class="wrap">
-      <p class="note">以下為活動列表的版面位置預留，尚未填入活動資料。本頁不設線上報名。</p>
+      <p class="note">線上報名功能即將開放。</p>
       <div class="status-legend">
-        <p>活動狀態標示樣式如下，共四種。尚未指定哪一則活動使用哪一種狀態，下列各則仍是「狀態位置預留」。</p>
+        
         <div class="status-legend-row">
-        <ul>
-          <li><span class="status-tag status-open">接受報名中</span></li>
-          <li><span class="status-tag status-full">已滿額</span></li>
-          <li><span class="status-tag status-soon">活動即將開始</span></li>
-          <li><span class="status-tag status-ended">活動已結束</span></li>
-        </ul>
+        <div class="status-filter">
+          <select id="activity-status" aria-label="狀態">
+            <option value="" selected>全部狀態</option>
+            <option value="接受報名">接受報名</option>
+            <option value="已滿額">已滿額</option>
+            <option value="即將開始">即將開始</option>
+            <option value="已結束">已結束</option>
+          </select>
+        </div>
         <div class="year-filter">
           <select id="activity-year" aria-label="年份">
             <option value="" selected>所有年份</option>
@@ -1228,36 +1332,36 @@ div.cat-card h3 a:hover { color: var(--blue); }
         </div>
       </div>
       <div class="activity-list">
-        <article class="activity">
-          <a class="activity-link" href="activity-1.html">
-          <div class="photo-slot">照片位置預留</div>
+        <article class="activity" data-status="接受報名" data-year="2026">
+          <a class="activity-link" href="activity-sim-3.html">
+          <div class="photo-slot"><img src="../assets/sim-activity-sim-3.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
           <dl class="fields">
-            <div><dt>名稱</dt><dd>名稱位置預留</dd></div>
-            <div><dt>日期</dt><dd>日期位置預留</dd></div>
-            <div><dt>狀態</dt><dd>狀態位置預留</dd></div>
-            <div><dt>簡介</dt><dd>簡介位置預留</dd></div>
+            <div><dt>名稱</dt><dd>文創單位交流考察（模擬）<span class="copy-draft-mark">文案草擬</span></dd></div>
+            <div><dt>日期</dt><dd>2026年12月6日</dd></div>
+            <div><dt>狀態</dt><dd><span class="status-tag status-open">接受報名</span></dd></div>
+            <div><dt>簡介</dt><dd>走訪文創展示場合，認識不同單位的作品。<span class="copy-draft-mark">文案草擬</span></dd></div>
           </dl>
                   </a>
         </article>
-        <article class="activity">
-          <a class="activity-link" href="activity-2.html">
-          <div class="photo-slot">照片位置預留</div>
+        <article class="activity" data-status="即將開始" data-year="2026">
+          <a class="activity-link" href="activity-sim-2.html">
+          <div class="photo-slot"><img src="../assets/sim-activity-sim-2.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
           <dl class="fields">
-            <div><dt>名稱</dt><dd>名稱位置預留</dd></div>
-            <div><dt>日期</dt><dd>日期位置預留</dd></div>
-            <div><dt>狀態</dt><dd>狀態位置預留</dd></div>
-            <div><dt>簡介</dt><dd>簡介位置預留</dd></div>
+            <div><dt>名稱</dt><dd>電子遊戲文化分享（模擬）<span class="copy-draft-mark">文案草擬</span></dd></div>
+            <div><dt>日期</dt><dd>2026年11月14日</dd></div>
+            <div><dt>狀態</dt><dd><span class="status-tag status-soon">即將開始</span></dd></div>
+            <div><dt>簡介</dt><dd>分享電子遊戲作為文化活動的觀察。<span class="copy-draft-mark">文案草擬</span></dd></div>
           </dl>
                   </a>
         </article>
-        <article class="activity">
-          <a class="activity-link" href="activity-3.html">
-          <div class="photo-slot">照片位置預留</div>
+        <article class="activity" data-status="已滿額" data-year="2026">
+          <a class="activity-link" href="activity-sim-1.html">
+          <div class="photo-slot"><img src="../assets/sim-activity-sim-1.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
           <dl class="fields">
-            <div><dt>名稱</dt><dd>名稱位置預留</dd></div>
-            <div><dt>日期</dt><dd>日期位置預留</dd></div>
-            <div><dt>狀態</dt><dd>狀態位置預留</dd></div>
-            <div><dt>簡介</dt><dd>簡介位置預留</dd></div>
+            <div><dt>名稱</dt><dd>聲音與影像創作交流（模擬）<span class="copy-draft-mark">文案草擬</span></dd></div>
+            <div><dt>日期</dt><dd>2026年10月17日</dd></div>
+            <div><dt>狀態</dt><dd><span class="status-tag status-full">已滿額</span></dd></div>
+            <div><dt>簡介</dt><dd>交流聲音和影像創作的做法。<span class="copy-draft-mark">文案草擬</span></dd></div>
           </dl>
                   </a>
         </article>
@@ -1265,76 +1369,82 @@ div.cat-card h3 a:hover { color: var(--blue); }
       <details class="more-details">
         <summary class="btn btn-more"><span class="more-open">顯示更多</span><span class="more-close">顯示更少</span></summary>
         <div class="activity-list">
-        <article class="activity">
-          <a class="activity-link" href="activity-4.html">
-          <div class="photo-slot">照片位置預留</div>
-          <dl class="fields">
-            <div><dt>名稱</dt><dd>名稱位置預留</dd></div>
-            <div><dt>日期</dt><dd>日期位置預留</dd></div>
-            <div><dt>狀態</dt><dd>狀態位置預留</dd></div>
-            <div><dt>簡介</dt><dd>簡介位置預留</dd></div>
-          </dl>
-                  </a>
-        </article>
-        <article class="activity">
-          <a class="activity-link" href="activity-5.html">
-          <div class="photo-slot">照片位置預留</div>
-          <dl class="fields">
-            <div><dt>名稱</dt><dd>名稱位置預留</dd></div>
-            <div><dt>日期</dt><dd>日期位置預留</dd></div>
-            <div><dt>狀態</dt><dd>狀態位置預留</dd></div>
-            <div><dt>簡介</dt><dd>簡介位置預留</dd></div>
-          </dl>
-                  </a>
-        </article>
-        <article class="activity">
+        <article class="activity" data-status="已結束" data-year="2026">
           <a class="activity-link" href="activity-6.html">
-          <div class="photo-slot">照片位置預留</div>
+          <div class="photo-slot"><img src="../assets/sim-activity-6.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
           <dl class="fields">
-            <div><dt>名稱</dt><dd>名稱位置預留</dd></div>
-            <div><dt>日期</dt><dd>日期位置預留</dd></div>
-            <div><dt>狀態</dt><dd>狀態位置預留</dd></div>
-            <div><dt>簡介</dt><dd>簡介位置預留</dd></div>
+            <div><dt>名稱</dt><dd>戶外康體體驗日（模擬）<span class="copy-draft-mark">文案草擬</span></dd></div>
+            <div><dt>日期</dt><dd>2026年9月19日</dd></div>
+            <div><dt>狀態</dt><dd><span class="status-tag status-ended">已結束</span></dd></div>
+            <div><dt>簡介</dt><dd>以輕鬆的戶外活動，讓參加者一起體驗和交流。<span class="copy-draft-mark">文案草擬</span></dd></div>
+          </dl>
+                  </a>
+        </article>
+        <article class="activity" data-status="已結束" data-year="2026">
+          <a class="activity-link" href="activity-5.html">
+          <div class="photo-slot"><img src="../assets/sim-activity-5.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
+          <dl class="fields">
+            <div><dt>名稱</dt><dd>飲食文化品談（模擬）<span class="copy-draft-mark">文案草擬</span></dd></div>
+            <div><dt>日期</dt><dd>2026年8月22日</dd></div>
+            <div><dt>狀態</dt><dd><span class="status-tag status-ended">已結束</span></dd></div>
+            <div><dt>簡介</dt><dd>從飲食談本地生活文化。<span class="copy-draft-mark">文案草擬</span></dd></div>
+          </dl>
+                  </a>
+        </article>
+        <article class="activity" data-status="已結束" data-year="2026">
+          <a class="activity-link" href="activity-4.html">
+          <div class="photo-slot"><img src="../assets/sim-activity-4.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
+          <dl class="fields">
+            <div><dt>名稱</dt><dd>手作與視覺藝術體驗（模擬）<span class="copy-draft-mark">文案草擬</span></dd></div>
+            <div><dt>日期</dt><dd>2026年7月11日</dd></div>
+            <div><dt>狀態</dt><dd><span class="status-tag status-ended">已結束</span></dd></div>
+            <div><dt>簡介</dt><dd>體驗簡單的手作和視覺創作。<span class="copy-draft-mark">文案草擬</span></dd></div>
           </dl>
                   </a>
         </article>
         </div>
-      </details>
       <div class="activity-list activity-sim-list">
-        <article class="activity">
-          <a class="activity-link" href="activity-sim-1.html">
-          <div class="photo-slot">照片位置預留</div>
+        <article class="activity" data-status="已結束" data-year="2026">
+          <a class="activity-link" href="activity-3.html">
+          <div class="photo-slot"><img src="../assets/sim-activity-3.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
           <dl class="fields">
-            <div><dt>名稱</dt><dd>模擬活動一（模擬活動）</dd></div>
-            <div><dt>日期</dt><dd>日期位置預留</dd></div>
-            <div><dt>狀態</dt><dd>狀態位置預留</dd></div>
-            <div><dt>簡介</dt><dd>簡介位置預留</dd></div>
+            <div><dt>名稱</dt><dd>青年文化創意講座（模擬）<span class="copy-draft-mark">文案草擬</span></dd></div>
+            <div><dt>日期</dt><dd>2026年6月14日</dd></div>
+            <div><dt>狀態</dt><dd><span class="status-tag status-ended">已結束</span></dd></div>
+            <div><dt>簡介</dt><dd>講座談文化創意的起步，以及交流平台可以提供的支持。<span class="copy-draft-mark">文案草擬</span></dd></div>
           </dl>
                   </a>
         </article>
-        <article class="activity">
-          <a class="activity-link" href="activity-sim-2.html">
-          <div class="photo-slot">照片位置預留</div>
+        <article class="activity" data-status="已結束" data-year="2026">
+          <a class="activity-link" href="activity-2.html">
+          <div class="photo-slot"><img src="../assets/sim-activity-2.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
           <dl class="fields">
-            <div><dt>名稱</dt><dd>模擬活動二（模擬活動）</dd></div>
-            <div><dt>日期</dt><dd>日期位置預留</dd></div>
-            <div><dt>狀態</dt><dd>狀態位置預留</dd></div>
-            <div><dt>簡介</dt><dd>簡介位置預留</dd></div>
+            <div><dt>名稱</dt><dd>社區影像分享會（模擬）<span class="copy-draft-mark">文案草擬</span></dd></div>
+            <div><dt>日期</dt><dd>2026年5月23日</dd></div>
+            <div><dt>狀態</dt><dd><span class="status-tag status-ended">已結束</span></dd></div>
+            <div><dt>簡介</dt><dd>以社區照片為題，分享影像背後的故事。<span class="copy-draft-mark">文案草擬</span></dd></div>
           </dl>
                   </a>
         </article>
-        <article class="activity">
-          <a class="activity-link" href="activity-sim-3.html">
-          <div class="photo-slot">照片位置預留</div>
+        <article class="activity" data-status="已結束" data-year="2026">
+          <a class="activity-link" href="activity-1.html">
+          <div class="photo-slot"><img src="../assets/sim-activity-1.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
           <dl class="fields">
-            <div><dt>名稱</dt><dd>模擬活動三（模擬活動）</dd></div>
-            <div><dt>日期</dt><dd>日期位置預留</dd></div>
-            <div><dt>狀態</dt><dd>狀態位置預留</dd></div>
-            <div><dt>簡介</dt><dd>簡介位置預留</dd></div>
+            <div><dt>名稱</dt><dd>桌遊創意工作坊（模擬）<span class="copy-draft-mark">文案草擬</span></dd></div>
+            <div><dt>日期</dt><dd>2026年4月18日</dd></div>
+            <div><dt>狀態</dt><dd><span class="status-tag status-ended">已結束</span></dd></div>
+            <div><dt>簡介</dt><dd>參加者一起提出桌遊概念，並互相試玩。<span class="copy-draft-mark">文案草擬</span></dd></div>
           </dl>
                   </a>
         </article>
       </div>
+      </details>
+      <nav class="list-pager" data-list-pager aria-label="分頁" hidden>
+        <button type="button" data-page-prev>上一頁</button>
+        <span class="list-pager-pages" data-page-numbers></span>
+        <button type="button" data-page-next>下一頁</button>
+      </nav>
+      <p class="activity-more-toggle"><button type="button" class="btn btn-more" data-activity-more aria-expanded="false"><span class="more-open">顯示更多</span><span class="more-close">顯示更少</span></button></p>
     </div>
   </main>
   <footer class="site-footer">
@@ -1396,6 +1506,150 @@ div.cat-card h3 a:hover { color: var(--blue); }
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeAll(null);
   });
+})();
+</script>
+  <button type="button" class="back-top" aria-label="回到頁首"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 10.2 L8 5.6 L12.5 10.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+(function () {
+  var btn = document.querySelector(".back-top");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  });
+})();
+</script>
+<script>
+(function () {
+  var details = document.querySelector(".more-details");
+  var btn = document.querySelector("[data-activity-more]");
+  if (!details || !btn) return;
+  function sync() { btn.setAttribute("aria-expanded", details.open ? "true" : "false"); }
+  btn.addEventListener("click", function () {
+    details.open = !details.open;
+    sync();
+  });
+  sync();
+})();
+</script>
+
+<script>
+(function () {
+  var details = document.querySelector(".more-details");
+  var pager = document.querySelector("[data-list-pager]");
+  var btn = document.querySelector("[data-activity-more]");
+  var year = document.getElementById("activity-year");
+  var statusSelect = document.getElementById("activity-status");
+  if (!details || !pager) return;
+  var items = Array.prototype.slice.call(document.querySelectorAll(".activity-list .activity"));
+  var lists = Array.prototype.slice.call(document.querySelectorAll(".activity-list"));
+  var perPage = 5;
+  var page = 1;
+  var activeStatus = "";
+  var openedByFilter = false;
+  function itemYear(item) {
+    var raw = item.getAttribute("data-year") || "";
+    if (raw) return raw;
+    var text = item.textContent || "";
+    var m = String(text).match(/(\d{4})年/);
+    return m ? m[1] : "";
+  }
+  function itemStatus(item) {
+    var raw = item.getAttribute("data-status") || "";
+    if (raw) return raw;
+    var tag = item.querySelector(".status-tag");
+    return tag ? tag.textContent.trim() : "";
+  }
+  function matched() {
+    var y = year ? year.value : "";
+    return items.filter(function (item) {
+      if (activeStatus && itemStatus(item) !== activeStatus) return false;
+      if (y && itemYear(item) !== y) return false;
+      return true;
+    });
+  }
+  function expanded() {
+    return details.open || !!activeStatus;
+  }
+  function renderPager(totalPages) {
+    var nums = pager.querySelector("[data-page-numbers]");
+    var prev = pager.querySelector("[data-page-prev]");
+    var next = pager.querySelector("[data-page-next]");
+    nums.innerHTML = "";
+    if (!expanded() || totalPages <= 1) {
+      pager.hidden = true;
+      return;
+    }
+    pager.hidden = false;
+    for (var i = 1; i <= totalPages; i++) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = String(i);
+      b.setAttribute("aria-label", "第 " + i + " 頁");
+      if (i === page) b.setAttribute("aria-current", "page");
+      (function (n) {
+        b.addEventListener("click", function () { page = n; render(); });
+      })(i);
+      nums.appendChild(b);
+    }
+    prev.disabled = page <= 1;
+    next.disabled = page >= totalPages;
+  }
+  function render() {
+    if (activeStatus && !details.open) {
+      openedByFilter = true;
+      details.open = true;
+    }
+    var shown = matched();
+    items.forEach(function (item) { item.hidden = true; });
+    if (!expanded()) {
+      shown.forEach(function (item) { item.hidden = false; });
+      lists.forEach(function (list) { list.hidden = false; });
+      page = 1;
+      renderPager(0);
+      return;
+    }
+    var totalPages = Math.ceil(shown.length / perPage) || 0;
+    if (page > totalPages) page = Math.max(1, totalPages);
+    if (page < 1) page = 1;
+    var start = (page - 1) * perPage;
+    var end = start + perPage;
+    shown.forEach(function (item, idx) { item.hidden = !(idx >= start && idx < end); });
+    lists.forEach(function (list) {
+      var visible = Array.prototype.some.call(list.querySelectorAll(".activity"), function (item) { return !item.hidden; });
+      list.hidden = !visible;
+    });
+    renderPager(totalPages);
+  }
+  function setStatus(status) {
+    activeStatus = status;
+    if (statusSelect && statusSelect.value !== activeStatus) statusSelect.value = activeStatus;
+    if (!activeStatus && openedByFilter) {
+      openedByFilter = false;
+      details.open = false;
+    }
+    page = 1;
+    render();
+  }
+  pager.querySelector("[data-page-prev]").addEventListener("click", function () {
+    if (page > 1) { page -= 1; render(); }
+  });
+  pager.querySelector("[data-page-next]").addEventListener("click", function () {
+    page += 1; render();
+  });
+  details.addEventListener("toggle", function () {
+    if (activeStatus && !details.open) {
+      details.open = true;
+      return;
+    }
+    page = 1;
+    render();
+  });
+  if (btn) btn.addEventListener("click", function () { setTimeout(render, 0); });
+  if (year) year.addEventListener("change", function () { page = 1; render(); });
+  if (statusSelect) statusSelect.addEventListener("change", function () {
+    setStatus(statusSelect.value || "");
+  });
+  render();
 })();
 </script>
 </body>

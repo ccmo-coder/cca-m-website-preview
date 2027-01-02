@@ -1167,7 +1167,19 @@ div.cat-card h3 a:hover { color: var(--blue); }
   padding: 4px 10px;
   min-width: 132px;
 }
-  </style>
+  
+/* 第十七稿：草擬文案旁的小字標記 */
+.copy-draft-mark {
+  display: inline;
+  margin-left: 0.4em;
+  color: #B83C2C;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+</style>
 </head>
 <body>
   <div class="draft-bar">內部設計草稿｜尚未公開</div>
@@ -1188,7 +1200,7 @@ div.cat-card h3 a:hover { color: var(--blue); }
           </ul>
         </li>
         <li class="has-drop">
-          <button type="button" class="nav-top is-section" aria-expanded="false" aria-controls="drop-act">滙凝活動</button>
+          <button type="button" class="nav-top is-section" aria-expanded="false" aria-controls="drop-act">滙凝動態</button>
           <ul class="drop-panel" id="drop-act">
             <li><a href="news.html" aria-current="page">最新消息</a></li>
             <li><a href="activities.html">滙凝活動</a></li>
@@ -1210,9 +1222,11 @@ div.cat-card h3 a:hover { color: var(--blue); }
     <div class="wrap">
       <p class="note">以下為消息內容的版面位置預留，尚未確認可公開，不是已發布內容。</p>
       <article class="news-detail">
-        <p class="echo-date">日期位置預留</p>
-        <h2 class="echo-title">標題位置預留</h2>
-        <p>正文位置預留</p>
+        <p class="echo-date"><time datetime="2026-04-08">2026年4月8日</time></p>
+        <h2 class="echo-title">春季文化交流工作坊開放報名（模擬）<span class="copy-draft-mark">文案草擬</span></h2>
+        <p class="news-category">分類：活動相關</p>
+        <p class="echo-excerpt">工作坊邀請不同文化範疇的參加者交流經驗，名額有限。<span class="copy-draft-mark">文案草擬</span></p>
+        <p>本會擬舉辦春季文化交流工作坊，讓參加者分享各自的專長，並認識其他文化項目。報名詳情以活動頁為準。<span class="copy-draft-mark">文案草擬</span></p>
       </article>
       <p class="detail-back"><a href="news.html">返回最新消息</a></p>
     </div>
