@@ -1167,7 +1167,103 @@ div.cat-card h3 a:hover { color: var(--blue); }
   padding: 4px 10px;
   min-width: 132px;
 }
-  </style>
+  
+/* 第十二稿：右下角小浮動箭嘴，回到頁首。只加在首頁、最新消息、滙凝活動、滙凝迴響。 */
+.back-top {
+  position: fixed;
+  cursor: pointer;
+  padding: 0;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #C5D5E2;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--blue);
+  text-decoration: none;
+  box-shadow: 0 1px 4px rgba(44, 60, 70, 0.12);
+}
+.back-top:hover { border-color: var(--blue); }
+.back-top:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.back-top svg { display: block; width: 16px; height: 16px; }
+
+/* 第十七稿：滙凝迴響頁分類篩選與年份篩選已接上列表。 */
+.echo-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 0 0 22px;
+}
+.echo-category-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.echo-category-filter button {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.echo-category-filter button.is-active {
+  background: var(--mint);
+  border-color: var(--cyan);
+  color: var(--blue);
+}
+
+/* 第十五稿：列表分頁。上一頁、頁碼、下一頁置中；只有一頁時不顯示。 */
+.list-pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 0;
+}
+.list-pager[hidden] { display: none; }
+.list-pager button {
+  font: inherit;
+  font-size: 15px;
+  color: var(--blue);
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 4px 12px;
+  cursor: pointer;
+  min-width: 40px;
+}
+.list-pager button[aria-current="page"] {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+.list-pager button:disabled {
+  color: var(--gray);
+  cursor: default;
+  background: #fff;
+}
+.list-pager-pages { display: inline-flex; gap: 8px; }
+
+/* 第十五稿：分頁隱藏非本頁項目。卡片本身是 display:grid，會蓋過 hidden，所以這裡強制隱藏。 */
+.activity[hidden], .echo-article[hidden], .pending-item[hidden], .activity-list[hidden] { display: none !important; }
+
+/* 第十七稿：草擬文案旁的小字標記 */
+.copy-draft-mark {
+  display: inline;
+  margin-left: 0.4em;
+  color: #B83C2C;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+</style>
 </head>
 <body>
   <div class="draft-bar">內部設計草稿｜尚未公開</div>
@@ -1188,7 +1284,7 @@ div.cat-card h3 a:hover { color: var(--blue); }
           </ul>
         </li>
         <li class="has-drop">
-          <button type="button" class="nav-top" aria-expanded="false" aria-controls="drop-act">滙凝活動</button>
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="drop-act">滙凝動態</button>
           <ul class="drop-panel" id="drop-act">
             <li><a href="../activities/news.html">最新消息</a></li>
             <li><a href="../activities/activities.html">滙凝活動</a></li>
@@ -1203,74 +1299,114 @@ div.cat-card h3 a:hover { color: var(--blue); }
     <div class="wrap">
       <hr class="rule">
       <h1>滙凝迴響</h1>
-      <p>此頁與「最新消息」分開，除了用來呈現過往比較重點、值得回顧的活動之外，也會顯示專欄和總結性的文章。<span class="pending-tag">文案可再改</span></p>
+      <p>有些時刻過去了，餘韻還在。滙凝迴響留下這些餘韻，讓人可以再走近一次，聽見曾經的相聚，以及後來寫下的思索。<span class="copy-draft-mark">文案草擬</span><span class="pending-tag">文案可再改</span></p>
     </div>
   </section>
 
   <main class="section">
     <div class="wrap">
       <p class="note">目前沒有已確認可公開的活動內容。以下只留版面位置，不填入活動名稱、日期或照片。</p>
-      <div class="echo-list">
-        <article class="echo-article">
+      <div class="echo-filters">
+        <div class="echo-category-filter" role="group" aria-label="分類">
+          <button type="button" data-echo-cat="專欄文章" aria-pressed="false">專欄文章</button>
+          <button type="button" data-echo-cat="出版刊物" aria-pressed="false">出版刊物</button>
+          <button type="button" data-echo-cat="傳媒報導" aria-pressed="false">傳媒報導</button>
+        </div>
+        <div class="year-filter">
+          <select id="echo-year" aria-label="年份">
+            <option value="" selected>所有年份</option>
+            <option value="2026">2026</option>
+          </select>
+        </div>
+      </div>
+            <div class="echo-list">
+        <article class="echo-article" data-category="活動回顧" data-year="2026">
           <div class="echo-copy">
-            <p class="echo-date">日期位置預留</p>
-            <h2 class="echo-title"><a href="echo-1.html">活動回顧文章一</a></h2>
-            <p class="echo-excerpt">短摘錄位置預留</p>
+            <p class="echo-date"><time datetime="2026-06-28">2026年6月28日</time></p>
+            <h2 class="echo-title"><a href="echo-1.html">從一張街市照片看澳門的日常（模擬）</a><span class="copy-draft-mark">文案草擬</span></h2>
+            <p class="echo-excerpt">回顧一次以街市影像為題的分享，看照片如何留下檔口、通道和清晨的光線......<span class="copy-draft-mark">文案草擬</span></p>
             <p class="echo-more"><a href="echo-1.html">閱讀全文</a></p>
           </div>
-          <div class="photo-slot echo-photo">照片位置預留</div>
+          <div class="photo-slot echo-photo"><img src="../assets/sim-echo-1.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
         </article>
-        <article class="echo-article">
+        <article class="echo-article" data-category="專欄文章" data-year="2026">
           <div class="echo-copy">
-            <p class="echo-date">日期位置預留</p>
-            <h2 class="echo-title"><a href="echo-2.html">專欄一</a></h2>
-            <p class="echo-excerpt">短摘錄位置預留</p>
+            <p class="echo-date"><time datetime="2026-07-06">2026年7月6日</time></p>
+            <h2 class="echo-title"><a href="echo-2.html">老店招牌上的澳門字樣（模擬）</a><span class="copy-draft-mark">文案草擬</span></h2>
+            <p class="echo-excerpt">從幾塊仍然掛着的老店招牌，觀察字體、材料和街道的關係......<span class="copy-draft-mark">文案草擬</span></p>
             <p class="echo-more"><a href="echo-2.html">閱讀全文</a></p>
           </div>
-          <div class="photo-slot echo-photo">照片位置預留</div>
+          <div class="photo-slot echo-photo"><img src="../assets/sim-echo-2.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
         </article>
-        <article class="echo-article">
+        <article class="echo-article" data-category="總結" data-year="2026">
           <div class="echo-copy">
-            <p class="echo-date">日期位置預留</p>
-            <h2 class="echo-title"><a href="echo-3.html">總結</a></h2>
-            <p class="echo-excerpt">短摘錄位置預留</p>
+            <p class="echo-date"><time datetime="2026-07-31">2026年7月31日</time></p>
+            <h2 class="echo-title"><a href="echo-3.html">上半年所見：塔石一帶的週末人流（模擬）</a><span class="copy-draft-mark">文案草擬</span></h2>
+            <p class="echo-excerpt">整理上半年幾次在塔石一帶看到的週末場面，包括攤檔、行人和停留的方式......<span class="copy-draft-mark">文案草擬</span></p>
             <p class="echo-more"><a href="echo-3.html">閱讀全文</a></p>
           </div>
-          <div class="photo-slot echo-photo">照片位置預留</div>
+          <div class="photo-slot echo-photo"><img src="../assets/sim-echo-3.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
         </article>
-      </div>
-      <details class="more-details">
-        <summary class="btn btn-more"><span class="more-open">顯示更多</span><span class="more-close">顯示更少</span></summary>
-        <div class="echo-list echo-list-more">
-        <article class="echo-article">
+        <article class="echo-article" data-category="年度總結" data-year="2026">
           <div class="echo-copy">
-            <p class="echo-date">日期位置預留</p>
-            <h2 class="echo-title"><a href="echo-4.html">年度總結一</a></h2>
-            <p class="echo-excerpt">短摘錄位置預留</p>
+            <p class="echo-date"><time datetime="2026-12-20">2026年12月20日</time></p>
+            <h2 class="echo-title"><a href="echo-4.html">一年裡的澳門街巷光影（模擬）</a><span class="copy-draft-mark">文案草擬</span></h2>
+            <p class="echo-excerpt">以一年為範圍，回看街巷在早晨、午後和入夜後的不同光線......<span class="copy-draft-mark">文案草擬</span></p>
             <p class="echo-more"><a href="echo-4.html">閱讀全文</a></p>
           </div>
-          <div class="photo-slot echo-photo">照片位置預留</div>
+          <div class="photo-slot echo-photo"><img src="../assets/sim-echo-4.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
         </article>
-        <article class="echo-article">
+        <article class="echo-article" data-category="階段性文章" data-year="2026">
           <div class="echo-copy">
-            <p class="echo-date">日期位置預留</p>
-            <h2 class="echo-title"><a href="echo-5.html">滙凝階段性文章一</a></h2>
-            <p class="echo-excerpt">短摘錄位置預留</p>
+            <p class="echo-date"><time datetime="2026-09-08">2026年9月8日</time></p>
+            <h2 class="echo-title"><a href="echo-5.html">從議事亭前地看人怎樣停留（模擬）</a><span class="copy-draft-mark">文案草擬</span></h2>
+            <p class="echo-excerpt">觀察前地上的行人如何停下、拍照、等人，以及停留時間的長短......<span class="copy-draft-mark">文案草擬</span></p>
             <p class="echo-more"><a href="echo-5.html">閱讀全文</a></p>
           </div>
-          <div class="photo-slot echo-photo">照片位置預留</div>
+          <div class="photo-slot echo-photo"><img src="../assets/sim-echo-5.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
         </article>
-        <article class="echo-article">
+        <article class="echo-article" data-category="傳媒報導" data-year="2026">
           <div class="echo-copy">
-            <p class="echo-date">日期位置預留</p>
-            <h2 class="echo-title"><a href="echo-6.html">測試迴響六</a></h2>
-            <p class="echo-excerpt">短摘錄位置預留</p>
+            <p class="echo-date"><time datetime="2026-10-15">2026年10月15日</time></p>
+            <h2 class="echo-title"><a href="echo-6.html">澳門夜市燈光與攤檔的距離（模擬）</a><span class="copy-draft-mark">文案草擬</span></h2>
+            <p class="echo-excerpt">報導以夜市為觀察對象，寫燈光如何照亮攤檔，以及人與攤位之間的距離......<span class="copy-draft-mark">文案草擬</span></p>
             <p class="echo-more"><a href="echo-6.html">閱讀全文</a></p>
           </div>
-          <div class="photo-slot echo-photo">照片位置預留</div>
+          <div class="photo-slot echo-photo"><img src="../assets/sim-echo-6.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
         </article>
-        </div>
-      </details>
+        <article class="echo-article" data-category="出版刊物" data-year="2026">
+          <div class="echo-copy">
+            <p class="echo-date"><time datetime="2026-08-16">2026年8月16日</time></p>
+            <h2 class="echo-title"><a href="echo-7.html">《滙凝通訊》試刊號：澳門社區角落（模擬）</a><span class="copy-draft-mark">文案草擬</span></h2>
+            <p class="echo-excerpt">試刊號以澳門社區角落為專題，收錄街巷、店舖和日常物件的短文......<span class="copy-draft-mark">文案草擬</span></p>
+            <p class="echo-more"><a href="echo-7.html">閱讀全文</a></p>
+          </div>
+          <div class="photo-slot echo-photo"><img src="../assets/sim-echo-7.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
+        </article>
+        <article class="echo-article" data-category="專欄文章" data-year="2026">
+          <div class="echo-copy">
+            <p class="echo-date"><time datetime="2026-08-28">2026年8月28日</time></p>
+            <h2 class="echo-title"><a href="echo-8.html">內港岸邊的船與行人（模擬）</a><span class="copy-draft-mark">文案草擬</span></h2>
+            <p class="echo-excerpt">在內港岸邊觀察船隻停泊、貨物搬運和行人經過的節奏......<span class="copy-draft-mark">文案草擬</span></p>
+            <p class="echo-more"><a href="echo-8.html">閱讀全文</a></p>
+          </div>
+          <div class="photo-slot echo-photo"><img src="../assets/sim-echo-8.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
+        </article>
+        <article class="echo-article" data-category="專欄文章" data-year="2026">
+          <div class="echo-copy">
+            <p class="echo-date"><time datetime="2026-11-08">2026年11月8日</time></p>
+            <h2 class="echo-title"><a href="echo-9.html">雨後的澳門石仔路（模擬）</a><span class="copy-draft-mark">文案草擬</span></h2>
+            <p class="echo-excerpt">雨後走在石仔路上，觀察濕潤的石面、腳步和兩旁的牆......<span class="copy-draft-mark">文案草擬</span></p>
+            <p class="echo-more"><a href="echo-9.html">閱讀全文</a></p>
+          </div>
+          <div class="photo-slot echo-photo"><img src="../assets/sim-echo-9.png" alt="模擬照片" style="width:100%;height:168px;object-fit:cover;display:block;"></div>
+        </article>
+      </div>
+      <nav class="list-pager" data-list-pager aria-label="分頁" hidden>
+        <button type="button" data-page-prev>上一頁</button>
+        <span class="list-pager-pages" data-page-numbers></span>
+        <button type="button" data-page-next>下一頁</button>
+      </nav>
     </div>
   </main>
   <footer class="site-footer">
@@ -1332,6 +1468,106 @@ div.cat-card h3 a:hover { color: var(--blue); }
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeAll(null);
   });
+})();
+</script>
+  <button type="button" class="back-top" aria-label="回到頁首"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 10.2 L8 5.6 L12.5 10.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+(function () {
+  var btn = document.querySelector(".back-top");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var list = document.querySelector(".echo-list");
+  var pager = document.querySelector("[data-list-pager]");
+  var year = document.getElementById("echo-year");
+  var catBtns = Array.prototype.slice.call(document.querySelectorAll("[data-echo-cat]"));
+  if (!list || !pager) return;
+  var items = Array.prototype.slice.call(list.querySelectorAll(".echo-article"));
+  var perPage = 5;
+  var page = 1;
+  var activeCat = "";
+  function itemYear(item) {
+    var raw = item.getAttribute("data-year") || "";
+    if (raw) return raw;
+    var time = item.querySelector("time");
+    var t = time ? (time.getAttribute("datetime") || time.textContent || "") : "";
+    var m = String(t).match(/(\d{4})/);
+    return m ? m[1] : "";
+  }
+  function matched() {
+    var y = year ? year.value : "";
+    return items.filter(function (item) {
+      var cat = item.getAttribute("data-category") || "";
+      if (activeCat && cat !== activeCat) return false;
+      if (y && itemYear(item) !== y) return false;
+      return true;
+    });
+  }
+  function renderPager(totalPages) {
+    var nums = pager.querySelector("[data-page-numbers]");
+    var prev = pager.querySelector("[data-page-prev]");
+    var next = pager.querySelector("[data-page-next]");
+    nums.innerHTML = "";
+    if (totalPages <= 1) {
+      pager.hidden = true;
+      return;
+    }
+    pager.hidden = false;
+    for (var i = 1; i <= totalPages; i++) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = String(i);
+      b.setAttribute("aria-label", "第 " + i + " 頁");
+      if (i === page) b.setAttribute("aria-current", "page");
+      (function (n) {
+        b.addEventListener("click", function () { page = n; render(); });
+      })(i);
+      nums.appendChild(b);
+    }
+    prev.disabled = page <= 1;
+    next.disabled = page >= totalPages;
+  }
+  function render() {
+    var shown = matched();
+    var totalPages = Math.ceil(shown.length / perPage) || 0;
+    if (page > totalPages) page = Math.max(1, totalPages);
+    if (page < 1) page = 1;
+    var start = (page - 1) * perPage;
+    var end = start + perPage;
+    items.forEach(function (item) { item.hidden = true; });
+    shown.forEach(function (item, idx) { item.hidden = !(idx >= start && idx < end); });
+    renderPager(totalPages);
+  }
+  function setCat(cat) {
+    activeCat = cat;
+    catBtns.forEach(function (btn) {
+      var on = btn.getAttribute("data-echo-cat") === activeCat && activeCat !== "";
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    page = 1;
+    render();
+  }
+  pager.querySelector("[data-page-prev]").addEventListener("click", function () {
+    if (page > 1) { page -= 1; render(); }
+  });
+  pager.querySelector("[data-page-next]").addEventListener("click", function () {
+    page += 1; render();
+  });
+  if (year) year.addEventListener("change", function () { page = 1; render(); });
+  catBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var cat = btn.getAttribute("data-echo-cat") || "";
+      setCat(activeCat === cat ? "" : cat);
+    });
+  });
+  render();
 })();
 </script>
 </body>
